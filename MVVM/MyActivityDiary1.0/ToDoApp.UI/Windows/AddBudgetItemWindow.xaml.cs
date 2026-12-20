@@ -22,11 +22,25 @@ namespace ToDoApp.UI.Windows
     {
         public BudgetItem? NewBudgetItem { get; private set; }
 
-        public AddBudgetItemWindow()
+        public AddBudgetItemWindow(int year, int month)
         {
             InitializeComponent();
 
-            BudgetDatePicker.SelectedDate = DateTime.Today;
+            DateTime firstDay = new DateTime(year, month, 1);
+            DateTime lastDay = firstDay.AddMonths(1).AddDays(-1);
+
+            BudgetDatePicker.DisplayDateStart = firstDay;
+            BudgetDatePicker.DisplayDateEnd = lastDay;
+
+            if (year == DateTime.Today.Year &&
+                month == DateTime.Today.Month)
+            {
+                BudgetDatePicker.SelectedDate = DateTime.Today;
+            }
+            else
+            {
+                BudgetDatePicker.SelectedDate = firstDay;
+            }
         }
 
         private void IncomeCheckBox_Checked(
