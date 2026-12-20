@@ -11,9 +11,24 @@ namespace ToDoApp.Core.Models
     {
         private string _description;
         private float _amount;
-
+        private BudgetItemType _type;
+        private DateTime _date = DateTime.Now;
+        private string _name = string.Empty;
         public int Id { get; set; }
-        public string Descitpion
+
+        public string Name
+        {
+            get => _name;
+            set
+            {
+                if (_name != value)
+                {
+                    _name = value;
+                    OnPropertyChanged(nameof(Name));
+                }
+            }
+        }
+        public string Description
         {
             get => _description;
             set
@@ -21,7 +36,7 @@ namespace ToDoApp.Core.Models
                 if (_description != value)
                 {
                     _description = value;
-                    OnPropertyChanged(nameof(Descitpion));
+                    OnPropertyChanged(nameof(Description));
                 }
             }
         }       
@@ -38,10 +53,41 @@ namespace ToDoApp.Core.Models
             }
         }
 
-        public BudgetItem(string description, float amount)
+        public BudgetItemType Type
         {
-            Descitpion = description;
+            get => _type;
+            set
+            {
+                if (_type != value)
+                {
+                    _type = value;
+                    OnPropertyChanged(nameof(Type));
+                }
+            }
+        }
+
+        public DateTime Date
+        {
+            get => _date;
+            set
+            {
+                if (_date != value)
+                {
+                    _date = value;
+                    OnPropertyChanged(nameof(Date));
+                }
+            }
+        }
+
+        public BudgetItem(string description, float amount, BudgetItemType type, DateTime date, string name/*, int id*/)
+        {
+            Description = description;
             Amount = amount;
+            Type = type;
+            Date = date;
+            //Id = id;
+            Name = name;    
+
         }
 
         public BudgetItem()

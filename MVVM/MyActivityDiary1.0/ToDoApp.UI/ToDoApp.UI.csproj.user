@@ -34,6 +34,9 @@
     <Compile Update="Pages\PointsPage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="Windows\AddBudgetItemWindow.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Windows\AddTaskWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -52,6 +55,9 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Update="MainWindow.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\InvestingPage.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Update="Pages\BudgetPage.xaml">
@@ -76,6 +82,9 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Update="Pages\PointsPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Windows\AddBudgetItemWindow.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Update="Windows\AddTaskWindow.xaml">

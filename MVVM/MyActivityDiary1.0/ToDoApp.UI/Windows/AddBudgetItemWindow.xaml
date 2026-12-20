@@ -1,0 +1,112 @@
+﻿<Window x:Class="ToDoApp.UI.Windows.AddBudgetItemWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ToDoApp.UI.Windows"
+        mc:Ignorable="d"
+        Title="Dodaj pozycję budżetową"
+        Height="590"
+        Width="450"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="White">
+    <Grid Margin="25">
+
+        <StackPanel>
+
+            <TextBlock Text="Dodaj pozycję budżetową"
+                       FontSize="24"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,25"/>
+
+            <!-- NAZWA -->
+            <TextBlock Text="Nazwa"
+                       FontSize="16"
+                       Margin="0,0,0,5"/>
+
+            <TextBox x:Name="NameTextBox"
+                     Height="32"
+                     FontSize="16"
+                     Padding="5"/>
+
+            <!-- OPIS -->
+            <TextBlock Text="Opis"
+                       FontSize="16"
+                       Margin="0,15,0,5"/>
+
+            <TextBox x:Name="DescriptionTextBox"
+                     Height="70"
+                     FontSize="16"
+                     Padding="5"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Auto"/>
+
+            <!-- KWOTA -->
+            <TextBlock Text="Kwota (PLN)"
+                       FontSize="16"
+                       Margin="0,15,0,5"/>
+
+            <TextBox x:Name="AmountTextBox"
+                     Height="32"
+                     FontSize="16"
+                     Padding="5"/>
+
+            <!-- RODZAJ POZYCJI -->
+            <TextBlock Text="Rodzaj pozycji"
+                       FontSize="16"
+                       Margin="0,15,0,10"/>
+
+            <StackPanel Orientation="Horizontal">
+
+                <CheckBox x:Name="IncomeCheckBox"
+                          Content="Dochód"
+                          FontSize="16"
+                          Foreground="ForestGreen"
+                          Margin="0,0,30,0"
+                          Checked="IncomeCheckBox_Checked"/>
+
+                <CheckBox x:Name="ExpenseCheckBox"
+                          Content="Wydatek"
+                          FontSize="16"
+                          Foreground="Red"
+                          Checked="ExpenseCheckBox_Checked"/>
+
+            </StackPanel>
+
+            <!-- DATA -->
+            <TextBlock Text="Data"
+                       FontSize="16"
+                       Margin="0,15,0,5"/>
+
+            <DatePicker x:Name="BudgetDatePicker"
+                        Height="32"
+                        FontSize="16"/>
+
+            <!-- PRZYCISKI -->
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Margin="0,25,0,0">
+
+                <Button Content="Anuluj"
+                        Width="100"
+                        Height="35"
+                        FontSize="16"
+                        IsCancel="True"
+                        Margin="0,0,10,0"/>
+
+                <Button Content="Dodaj"
+                        Width="100"
+                        Height="35"
+                        FontSize="16"
+                        IsDefault="True"
+                        Click="AddButton_Click"/>
+
+            </StackPanel>
+
+        </StackPanel>
+
+    </Grid>
+</Window>

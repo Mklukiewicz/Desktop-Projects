@@ -26,6 +26,8 @@
             </TabItem>
             <TabItem x:Name="ShoppingTab" Header="Lista Zakupów">
             </TabItem>
+            <TabItem x:Name="InvestingTab" Header="Inwestycje">
+            </TabItem>
             <!--<TabItem x:Name="ProgressGraph" Header="Progress Chart">
                 <pages:GraphPage/>
             </TabItem>-->
