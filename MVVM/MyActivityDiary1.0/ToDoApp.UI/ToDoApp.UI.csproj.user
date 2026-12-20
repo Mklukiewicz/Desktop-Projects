@@ -10,6 +10,9 @@
     <Compile Update="Controls\WorkTaskControl.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="Pages\BudgetPage.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Pages\CalendarPage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -49,6 +52,9 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Update="MainWindow.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\BudgetPage.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Update="Pages\CalendarPage.xaml">

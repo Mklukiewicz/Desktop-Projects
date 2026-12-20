@@ -24,10 +24,10 @@ namespace ToDoApp.DB.Repositories
             => await _ctx.PointsHistory.AsNoTracking().ToListAsync();
 
         public async Task<IEnumerable<PointsHistoryDbModel>> GetAllPointsHistoryAsync()
-        {
-            return await _ctx.PointsHistory
+        {                      
+                return await _ctx.PointsHistory
                                  .AsNoTracking()
-                                 .ToListAsync();
+                                 .ToListAsync();                    
         }
     }
 }

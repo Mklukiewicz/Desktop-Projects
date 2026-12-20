@@ -20,6 +20,12 @@
             </TabItem>
             <TabItem x:Name="FinishedTasksTab" Header="Ukończone Zadania">
             </TabItem>
+            <TabItem x:Name="DailyTaskTab" Header="Zadania Codzienne">
+            </TabItem>
+            <TabItem x:Name="BudgetTab" Header="Budżet">
+            </TabItem>
+            <TabItem x:Name="ShoppingTab" Header="Lista Zakupów">
+            </TabItem>
             <!--<TabItem x:Name="ProgressGraph" Header="Progress Chart">
                 <pages:GraphPage/>
             </TabItem>-->
