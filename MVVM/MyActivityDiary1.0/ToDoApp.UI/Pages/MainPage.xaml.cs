@@ -42,8 +42,6 @@ namespace ToDoApp.UI.Pages
             var finishedTasksListPage = new FinishedTasksPage(SharedViewModel);
             var calendarPage = new CalendarPage { DataContext = new CalendarViewModel(SharedViewModel.TaskItems) };
             var budgetPage = new BudgetPage();
-            //var budgetPage = new ShoppingPage();
-            //var budgetPage = new InvestingPage();
             var pointsPage = new PointsPage(PointsViewModel)
             {
                 DataContext = PointsViewModel

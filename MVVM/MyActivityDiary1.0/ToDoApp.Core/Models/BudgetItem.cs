@@ -9,7 +9,7 @@ namespace ToDoApp.Core.Models
 {
     public class BudgetItem : INotifyPropertyChanged
     {
-        private string _description;
+        private string _description = string.Empty;
         private float _amount;
         private BudgetItemType _type;
         private DateTime _date = DateTime.Now;
@@ -79,7 +79,7 @@ namespace ToDoApp.Core.Models
             }
         }
 
-        public BudgetItem(string description, float amount, BudgetItemType type, DateTime date, string name/*, int id*/)
+        public BudgetItem(string description, float amount, BudgetItemType type, DateTime date, string name)/*, int id)*/
         {
             Description = description;
             Amount = amount;
@@ -92,7 +92,7 @@ namespace ToDoApp.Core.Models
 
         public BudgetItem()
         {
-            //Wymagany przez EF
+            //Wykorzystywany przez mapper
         }
 
 

@@ -67,6 +67,21 @@ namespace ToDoApp.UI.Windows
                 MessageBox.Show("Wprowadź nazwę pozycji.");
                 return;
             }
+            // Sprawdzenie długości nazwy
+            if (name.Length > 200)
+            {
+                MessageBox.Show(
+                    "Nazwa nie może przekraczać 200 znaków.");
+                return;
+            }
+
+            // Sprawdzenie długości opisu
+            if (description.Length > 2000)
+            {
+                MessageBox.Show(
+                    "Opis nie może przekraczać 2000 znaków.");
+                return;
+            }
 
             // Sprawdzenie kwoty
             if (!float.TryParse(AmountTextBox.Text, out float amount)

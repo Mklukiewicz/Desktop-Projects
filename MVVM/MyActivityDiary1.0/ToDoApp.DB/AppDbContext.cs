@@ -18,6 +18,8 @@ namespace ToDoApp.DB
 
         public DbSet<PointsHistoryDbModel> PointsHistory { get; set; }
 
+        public DbSet<BudgetItemDbModel> Budgets { get; set; } = null!;
+
         public AppDbContext(DbContextOptions<AppDbContext> options)
             : base(options)
         {
@@ -36,6 +38,28 @@ namespace ToDoApp.DB
                 .WithMany()                      // TaskItem nie musi mieć kolekcji
                 .HasForeignKey(p => p.TaskItemId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            mb.Entity<BudgetItemDbModel>(entity =>
+            {
+                entity.Property(b => b.Name)
+                    .IsRequired()
+                    .HasMaxLength(200);
+
+                entity.Property(b => b.Description)
+                    .HasMaxLength(2000);
+
+                entity.Property(b => b.Amount)
+                    .IsRequired();
+
+                entity.Property(b => b.Type)
+                    .IsRequired();
+
+                entity.Property(b => b.Date)
+                    .HasColumnType("date")
+                    .IsRequired();
+
+                entity.HasIndex(b => b.Date);
+            });
         }
     }
 }
