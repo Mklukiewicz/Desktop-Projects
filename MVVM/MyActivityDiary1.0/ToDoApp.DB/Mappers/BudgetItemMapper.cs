@@ -15,7 +15,7 @@ namespace ToDoApp.DB.Mappers
             Id = src.Id,
             Name = src.Name,
             Description = src.Description,
-            Date = DateTime.SpecifyKind(src.Date, DateTimeKind.Utc),
+            Date = src.Date,
             Amount = src.Amount,
             Type = src.Type,
         };
@@ -25,7 +25,7 @@ namespace ToDoApp.DB.Mappers
             Id = db.Id,
             Name = db.Name,
             Description = db.Description,
-            Date = DateTime.SpecifyKind(db.Date, DateTimeKind.Utc),
+            Date = db.Date,
             Amount = db.Amount,
             Type = db.Type
         };

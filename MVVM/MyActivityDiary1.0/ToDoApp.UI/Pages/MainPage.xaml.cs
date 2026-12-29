@@ -24,24 +24,29 @@ namespace ToDoApp.UI.Pages
     {
         private readonly ITaskItemRepository _repository;
         private readonly IPointsHistoryRepository _pointsHistoryRepository;
+        private readonly IBudgetItemRepository _budgetItemRepository;
+
         public TaskItemViewModel SharedViewModel { get; private set; }
         public PointsViewModel PointsViewModel { get; private set; }
+        public BudgetItemViewModel BudgetItemViewModel { get; private set; }
 
-        public MainPage(ITaskItemRepository repository, IPointsHistoryRepository pointsHistoryRepository)
+        public MainPage(ITaskItemRepository repository, IPointsHistoryRepository pointsHistoryRepository, IBudgetItemRepository budgetItemRepository)
         {
             InitializeComponent();
 
             _repository = repository;
             _pointsHistoryRepository = pointsHistoryRepository;
+            _budgetItemRepository = budgetItemRepository;
             SharedViewModel = new TaskItemViewModel(_repository, _pointsHistoryRepository);
             PointsViewModel =  new PointsViewModel(SharedViewModel.FinishedTaskItems, pointsHistoryRepository);
+            BudgetItemViewModel = new BudgetItemViewModel(_budgetItemRepository);
             DataContext = SharedViewModel;
 
             var homePage = new HomePage(SharedViewModel);
             var listPage = new ListOfTasksPage(SharedViewModel);
             var finishedTasksListPage = new FinishedTasksPage(SharedViewModel);
             var calendarPage = new CalendarPage { DataContext = new CalendarViewModel(SharedViewModel.TaskItems) };
-            var budgetPage = new BudgetPage();
+            var budgetPage = new BudgetPage(BudgetItemViewModel);
             var pointsPage = new PointsPage(PointsViewModel)
             {
                 DataContext = PointsViewModel

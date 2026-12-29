@@ -3,14 +3,21 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:helpers="clr-namespace:ToDoApp.UI.UIHelpers"
              mc:Ignorable="d"
+             Language="pl-PL"
              d:DesignHeight="650"
              d:DesignWidth="1200"
              Background="White">
 
     <!-- STYLE -->
     <UserControl.Resources>
+        <helpers:BalanceColorConverter
+            x:Key="BalanceColorConverter"/>
 
+        <BooleanToVisibilityConverter
+            x:Key="BooleanToVisibilityConverter"/>
+        
         <!-- STYL ZAKŁADEK MIESIĘCY -->
 
         <Style x:Key="MonthTabStyle"
@@ -255,9 +262,9 @@
                         Height="30"
                         Style="{StaticResource BudgetButtonStyle}"
                         Tag="{Binding}"
-                        IsEnabled="{Binding IsEnabled,
-                            ElementName=AddBudgetItemButton}"
-                        Click="RemoveBudgetItemButton_Click"/>
+                        IsEnabled="{Binding DataContext.CanModifyBudget,
+                            RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        Click="RemoveBudgetItemButton_Click"/>  
 
             </Grid>
 
@@ -318,10 +325,11 @@
                     Click="PreviousYearButton_Click"/>
 
             <TextBlock x:Name="SelectedYearText"
+                       Text="{Binding SelectedYear}"
                        FontSize="28"
                        FontWeight="SemiBold"
                        Margin="25,0"
-                       VerticalAlignment="Center"/>
+                       VerticalAlignment="Center"/> 
 
             <Button Content="❯"
                     Width="35"
@@ -383,25 +391,69 @@
               Margin="0,5,0,10">
 
             <StackPanel HorizontalAlignment="Center"
-                        VerticalAlignment="Center">
+            VerticalAlignment="Center">
 
                 <TextBlock Text="BUDŻET"
-                           FontSize="36"
-                           FontWeight="SemiBold"
-                           HorizontalAlignment="Center"/>
+               FontSize="36"
+               FontWeight="SemiBold"
+               HorizontalAlignment="Center"/>
 
                 <TextBlock x:Name="SelectedMonthText"
-                           FontSize="16"
-                           Foreground="Gray"
-                           HorizontalAlignment="Center"
-                           Margin="0,3"/>
+               Text="{Binding SelectedMonthText}"
+               FontSize="16"
+               Foreground="Gray"
+               HorizontalAlignment="Center"
+               Margin="0,3"/>
 
+                <!-- STATUS MIESIĄCA -->
                 <TextBlock x:Name="MonthStatusText"
-                           FontSize="13"
-                           HorizontalAlignment="Center"/>
+               Text="{Binding MonthStatus}"
+               FontSize="13"
+               HorizontalAlignment="Center">
+
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+
+                            <Setter Property="Foreground"
+                        Value="Gray"/>
+
+                            <Style.Triggers>
+
+                                <DataTrigger Binding="{Binding MonthStatus}"
+                                 Value="Bieżący miesiąc">
+
+                                    <Setter Property="Foreground"
+                                Value="ForestGreen"/>
+
+                                </DataTrigger>
+
+                                <DataTrigger Binding="{Binding MonthStatus}"
+                                 Value="Przyszły miesiąc">
+
+                                    <Setter Property="Foreground"
+                                Value="SteelBlue"/>
+
+                                </DataTrigger>
+
+                            </Style.Triggers>
+
+                        </Style>
+                    </TextBlock.Style>
+
+                </TextBlock>
+
+                <!-- KOMUNIKAT BŁĘDU -->
+                <TextBlock Text="{Binding ErrorMessage}"
+               Visibility="{Binding HasError,
+                   Converter={StaticResource BooleanToVisibilityConverter}}"
+               Foreground="Red"
+               FontSize="13"
+               TextWrapping="Wrap"
+               TextAlignment="Center"
+               MaxWidth="450"
+               Margin="0,5,0,0"/>
 
             </StackPanel>
-
             <!-- DODAWANIE POZYCJI -->
             <Button x:Name="AddBudgetItemButton"
                     Content="+"
@@ -412,6 +464,7 @@
                     HorizontalAlignment="Right"
                     VerticalAlignment="Center"
                     Margin="0,0,20,0"
+                    IsEnabled="{Binding CanModifyBudget}"
                     Click="AddBudgetItemButton_Click"/>
 
         </Grid>
@@ -449,7 +502,8 @@
                  HorizontalContentAlignment="Stretch"
                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                  ScrollViewer.VerticalScrollBarVisibility="Auto"
-                 ItemTemplate="{StaticResource BudgetItemTemplate}"/>
+                 ItemsSource="{Binding Incomes}"
+                 ItemTemplate="{StaticResource BudgetItemTemplate}"/>   
 
         <!-- LISTA WYDATKÓW -->
         <ListBox x:Name="ExpenseListBox"
@@ -461,13 +515,14 @@
                  HorizontalContentAlignment="Stretch"
                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                  ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 ItemsSource="{Binding Expenses}"
                  ItemTemplate="{StaticResource BudgetItemTemplate}"/>
 
         <!-- SUMA DOCHODÓW -->
         <TextBlock x:Name="TotalIncomeText"
                    Grid.Row="6"
                    Grid.Column="0"
-                   Text="0,00 zł"
+                   Text="{Binding TotalIncome, StringFormat={}{0:N2} zł}"
                    Foreground="ForestGreen"
                    FontSize="30"
                    FontWeight="SemiBold"
@@ -478,7 +533,7 @@
         <TextBlock x:Name="TotalExpensesText"
                    Grid.Row="6"
                    Grid.Column="2"
-                   Text="0,00 zł"
+                   Text="{Binding TotalExpenses, StringFormat={}{0:N2} zł}"
                    Foreground="Red"
                    FontSize="30"
                    FontWeight="SemiBold"
@@ -497,10 +552,11 @@
                        HorizontalAlignment="Center"/>
 
             <TextBlock x:Name="BalanceText"
-                       Text="0,00 zł"
+                       Text="{Binding Balance, StringFormat={}{0:N2} zł}"
                        FontSize="48"
                        FontWeight="Bold"
-                       Foreground="Gray"
+                       Foreground="{Binding Balance,
+                           Converter={StaticResource BalanceColorConverter}}"
                        HorizontalAlignment="Center"/>
 
         </StackPanel>
