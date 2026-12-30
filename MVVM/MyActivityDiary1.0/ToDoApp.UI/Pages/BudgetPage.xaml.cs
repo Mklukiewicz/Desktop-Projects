@@ -1,4 +1,6 @@
 ﻿using System;
+using System.ComponentModel;
+using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -147,11 +149,92 @@ namespace ToDoApp.UI.Pages
             }
         }
 
-        private void BudgetPage_Loaded(object sender, RoutedEventArgs e)
+        private void UpdateMonthHeaders()
+        {
+            var culture = new CultureInfo("pl-PL");
+
+            for (int i = 0; i < MonthTabControl.Items.Count; i++)
+            {
+                if (MonthTabControl.Items[i] is not TabItem tab)
+                    continue;
+
+                int month = i + 1;
+
+                string monthName = culture.DateTimeFormat
+                    .GetMonthName(month);
+
+                monthName = culture.TextInfo.ToTitleCase(monthName);
+
+                var headerPanel = new StackPanel
+                {
+                    Orientation = Orientation.Vertical,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center
+                };
+
+                // Nazwa miesiąca
+                var monthNameText = new TextBlock
+                {
+                    Text = monthName,
+                    FontSize = 14,
+                    HorizontalAlignment = HorizontalAlignment.Center
+                };
+
+                headerPanel.Children.Add(monthNameText);
+
+                // Saldo zakończonego miesiąca
+                if (_viewModel.DataLoaded &&
+                    _viewModel.IsCompletedMonth(
+                        _viewModel.SelectedYear, month))
+                {
+                    float balance = _viewModel.GetMonthlyBalance(
+                        _viewModel.SelectedYear, month);
+
+                    var balanceText = new TextBlock
+                    {
+                        Text = balance.ToString(
+                            "+#,##0.00;-#,##0.00;0.00", culture) + " zł",
+
+                        FontSize = 12,
+                        FontWeight = FontWeights.SemiBold,
+                        HorizontalAlignment = HorizontalAlignment.Center,
+                        Margin = new Thickness(0, 3, 0, 0),
+
+                        Foreground = balance > 0
+                            ? Brushes.ForestGreen
+                            : balance < 0
+                                ? Brushes.Red
+                                : Brushes.Gray
+                    };
+
+                    headerPanel.Children.Add(balanceText);
+                }
+
+                tab.Header = headerPanel;
+            }
+        }
+
+        private void ViewModel_PropertyChanged(object? sender,PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(BudgetItemViewModel.DataLoaded) ||
+                e.PropertyName == nameof(BudgetItemViewModel.SelectedYear) ||
+                e.PropertyName == nameof(BudgetItemViewModel.CurrentMonth))
+            {
+                UpdateMonthHeaders();
+            }
+        }
+
+        private void BudgetPage_Loaded(
+    object sender, RoutedEventArgs e)
         {
             _lastCheckedDate = DateTime.Today;
 
+            _viewModel.PropertyChanged -= ViewModel_PropertyChanged;
+            _viewModel.PropertyChanged += ViewModel_PropertyChanged;
+
             SelectCurrentMonth();
+
+            UpdateMonthHeaders();
 
             if (!_viewModel.DataLoaded && !_viewModel.IsBusy)
             {
@@ -161,10 +244,11 @@ namespace ToDoApp.UI.Pages
             _monthTimer.Start();
         }
 
-        private void BudgetPage_Unloaded(
-            object sender, RoutedEventArgs e)
+        private void BudgetPage_Unloaded(object sender, RoutedEventArgs e)
         {
             _monthTimer.Stop();
+
+            _viewModel.PropertyChanged -= ViewModel_PropertyChanged;
         }
 
         private void MonthTimer_Tick(object? sender, EventArgs e)

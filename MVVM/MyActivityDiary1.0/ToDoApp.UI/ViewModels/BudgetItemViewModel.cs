@@ -450,6 +450,29 @@ namespace ToDoApp.UI.ViewModels
             }
         }
 
+        public float GetMonthlyBalance(int year, int month)
+        {
+            var monthlyItems = _allBudgetItems
+                .Where(x => x.Date.Year == year &&
+                            x.Date.Month == month);
+
+            float income = monthlyItems
+                .Where(x => x.Type == BudgetItemType.Income)
+                .Sum(x => x.Amount);
+
+            float expenses = monthlyItems
+                .Where(x => x.Type == BudgetItemType.Expense)
+                .Sum(x => x.Amount);
+
+            return income - expenses;
+        }
+
+        public bool IsCompletedMonth(int year, int month)
+        {
+            DateTime monthDate = new DateTime(year, month, 1);
+
+            return monthDate < CurrentMonth;
+        }
 
         protected void OnPropertyChanged(string name)
         {

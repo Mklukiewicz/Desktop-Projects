@@ -29,7 +29,7 @@
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="Margin" Value="3"/>
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="MinHeight" Value="40"/>
+            <Setter Property="MinHeight" Value="55"/>
 
             <Setter Property="Template">
                 <Setter.Value>
@@ -50,14 +50,14 @@
                                     <RowDefinition Height="3"/>
                                 </Grid.RowDefinitions>
 
-                                <!-- NAZWA MIESIĄCA -->
-                                <TextBlock Grid.Row="0"
-                                   Text="{TemplateBinding Header}"
-                                   FontSize="{TemplateBinding FontSize}"
-                                   FontWeight="{TemplateBinding FontWeight}"
-                                   Foreground="{TemplateBinding Foreground}"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"/>
+                                <!-- NAGŁÓWEK MIESIĄCA -->
+                                <ContentPresenter Grid.Row="0"
+                                      ContentSource="Header"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      TextElement.FontSize="{TemplateBinding FontSize}"
+                                      TextElement.FontWeight="{TemplateBinding FontWeight}"
+                                      TextElement.Foreground="{TemplateBinding Foreground}"/>
 
                                 <!-- ZIELONA LINIA -->
                                 <Border x:Name="CurrentMonthLine"
@@ -282,7 +282,7 @@
             <RowDefinition Height="50"/>
 
             <!-- MIESIĄCE -->
-            <RowDefinition Height="100"/>
+            <RowDefinition Height="140"/>
 
             <!-- SEPARATOR -->
             <RowDefinition Height="15"/>
