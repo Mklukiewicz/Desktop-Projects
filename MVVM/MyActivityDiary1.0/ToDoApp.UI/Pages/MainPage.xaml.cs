@@ -25,21 +25,26 @@ namespace ToDoApp.UI.Pages
         private readonly ITaskItemRepository _repository;
         private readonly IPointsHistoryRepository _pointsHistoryRepository;
         private readonly IBudgetItemRepository _budgetItemRepository;
+        private readonly IDailyTaskItemRepository _dailyTaskItemRepository;
 
         public TaskItemViewModel SharedViewModel { get; private set; }
         public PointsViewModel PointsViewModel { get; private set; }
         public BudgetItemViewModel BudgetItemViewModel { get; private set; }
+        public DailyTaskItemViewModel DailyTaskItemViewModel { get; private set; }
 
-        public MainPage(ITaskItemRepository repository, IPointsHistoryRepository pointsHistoryRepository, IBudgetItemRepository budgetItemRepository)
+        public MainPage(ITaskItemRepository repository, IPointsHistoryRepository pointsHistoryRepository, IBudgetItemRepository budgetItemRepository,
+            IDailyTaskItemRepository dailyTaskItemRepository)
         {
             InitializeComponent();
 
             _repository = repository;
             _pointsHistoryRepository = pointsHistoryRepository;
             _budgetItemRepository = budgetItemRepository;
+            _dailyTaskItemRepository = dailyTaskItemRepository;
             SharedViewModel = new TaskItemViewModel(_repository, _pointsHistoryRepository);
             PointsViewModel =  new PointsViewModel(SharedViewModel.FinishedTaskItems, pointsHistoryRepository);
             BudgetItemViewModel = new BudgetItemViewModel(_budgetItemRepository);
+            DailyTaskItemViewModel = new DailyTaskItemViewModel(_dailyTaskItemRepository);
             DataContext = SharedViewModel;
 
             var homePage = new HomePage(SharedViewModel);
@@ -47,6 +52,7 @@ namespace ToDoApp.UI.Pages
             var finishedTasksListPage = new FinishedTasksPage(SharedViewModel);
             var calendarPage = new CalendarPage { DataContext = new CalendarViewModel(SharedViewModel.TaskItems) };
             var budgetPage = new BudgetPage(BudgetItemViewModel);
+            var dailyTaskPage = new DailyTasksPage(DailyTaskItemViewModel);
             var pointsPage = new PointsPage(PointsViewModel)
             {
                 DataContext = PointsViewModel
@@ -58,6 +64,7 @@ namespace ToDoApp.UI.Pages
             CalendarTab.Content = calendarPage;
             PointsTab.Content = pointsPage;
             BudgetTab.Content = budgetPage;
+            DailyTaskTab.Content = dailyTaskPage;
 
             Loaded += async (_, _) =>
             {

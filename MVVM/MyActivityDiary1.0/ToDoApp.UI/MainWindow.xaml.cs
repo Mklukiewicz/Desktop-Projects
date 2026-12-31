@@ -30,7 +30,9 @@ namespace ToDoApp.UI
             var pointsRepository = new PointsHistoryRepository(dbContext);
             var budgetDbContext = new AppDbContextFactory().CreateDbContext(Array.Empty<string>());
             var budgetRepository = new BudgetItemRepository(budgetDbContext);
-            var mainPage = new MainPage(repository, pointsRepository, budgetRepository);
+            var dailyTaskDbContext = new AppDbContextFactory().CreateDbContext(Array.Empty<string>());
+            var dailyTaskRepository = new DailyTaskItemRepository(dailyTaskDbContext);
+            var mainPage = new MainPage(repository, pointsRepository, budgetRepository, dailyTaskRepository);
 
             MainFrame.Navigate(mainPage);
         }

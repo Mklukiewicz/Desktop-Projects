@@ -19,6 +19,7 @@ namespace ToDoApp.DB
         public DbSet<PointsHistoryDbModel> PointsHistory { get; set; }
 
         public DbSet<BudgetItemDbModel> Budgets { get; set; } = null!;
+        public DbSet<DailyTaskItemDbModel> DailyTasks { get; set; } = null!;
 
         public AppDbContext(DbContextOptions<AppDbContext> options)
             : base(options)
@@ -59,6 +60,27 @@ namespace ToDoApp.DB
                     .IsRequired();
 
                 entity.HasIndex(b => b.Date);
+            });
+
+            mb.Entity<DailyTaskItemDbModel>(entity =>
+            {
+                entity.Property(x => x.Name)
+                    .IsRequired()
+                    .HasMaxLength(200);
+
+                entity.Property(x => x.Description)
+                    .HasMaxLength(2000);
+
+                entity.Property(x => x.IsCompleted)
+                    .IsRequired();
+
+                entity.Property(x => x.SortOrder)
+                    .IsRequired();
+
+                entity.Property(x => x.LastCompletedDate)
+                    .HasColumnType("date");
+
+                entity.HasIndex(x => x.SortOrder);
             });
         }
     }
